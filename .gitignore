@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# Exclude old assets images (using root folder images instead)
+assets/images/*.png
+
 # Native
 .kotlin/
 android/.gradle/
