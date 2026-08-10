@@ -51,3 +51,9 @@ supabase/.temp/
 
 app-example
 .vercel
+
+# Local audit and verification artifacts
+.audit-chrome-profile/
+dist-android-check/
+dist-web-check/
+ui-settings-check-2.png
