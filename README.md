@@ -62,6 +62,11 @@ Cloud OAuth client's authorized redirect URIs.
 
 Future online payment keys are listed in `.env.example`, but must stay server-only.
 
+`seed_test_data.js` creates demonstration rider and restaurant accounts. Run it only
+against a disposable test project after setting `REDRUSH_TEST_ACCOUNT_PASSWORD`
+and the server-only Supabase service role key at runtime. Never use these seeded
+accounts or their password in production.
+
 Android local release builds require these environment variables or Gradle properties:
 
 - `REDRUSH_RELEASE_STORE_FILE`

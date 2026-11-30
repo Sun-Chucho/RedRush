@@ -2,9 +2,14 @@ const { createClient } = require('@supabase/supabase-js');
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const testAccountPassword = process.env.REDRUSH_TEST_ACCOUNT_PASSWORD;
 
 if (!supabaseUrl || !supabaseKey) {
   throw new Error('Set EXPO_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before running this script.');
+}
+
+if (!testAccountPassword) {
+  throw new Error('Set REDRUSH_TEST_ACCOUNT_PASSWORD for test-only accounts before running this script.');
 }
 
 const supabase = createClient(supabaseUrl, supabaseKey, {
@@ -34,7 +39,7 @@ async function seed() {
     // 1. Create User
     const { data: user, error: userErr } = await supabase.auth.admin.createUser({
       email: r.email,
-      password: 'Password123!',
+      password: testAccountPassword,
       email_confirm: true,
       user_metadata: { name: r.name, role: 'rider' }
     });
@@ -70,7 +75,7 @@ async function seed() {
     // 1. Create User
     const { data: user, error: userErr } = await supabase.auth.admin.createUser({
       email: res.email,
-      password: 'Password123!',
+      password: testAccountPassword,
       email_confirm: true,
       user_metadata: { name: res.name + ' Owner', role: 'vendor' }
     });

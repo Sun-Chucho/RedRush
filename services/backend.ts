@@ -1,6 +1,5 @@
 /**
  * Backend service — Supabase-only.
- * All Firebase/Firestore logic removed.
  */
 import { supabase, isSupabaseConfigured } from './supabase';
 import { requestRoleOnSupabase, reviewRoleRequestOnSupabase } from './supabaseRoles';
