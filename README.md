@@ -1,6 +1,16 @@
 # RedRush
 
-RedRush is a food ordering and delivery app built with Expo, React Native, Expo Router, Supabase, and Vercel.
+RedRush is a food ordering and delivery app built with Expo, React Native, Expo Router, Supabase/PostgreSQL, and Vercel. It has customer, vendor, rider, and admin workflows.
+
+## Architecture
+
+- `app/`, `components/`, and `contexts/` contain the mobile and web interface.
+- `services/` and `api/` contain integrations and service calls.
+- `supabase/migrations/` contains the PostgreSQL schema, row-level security policies, and order workflow rules.
+- `supabase/functions/` contains server-side notification logic.
+- `tests/` covers order workflow and launch checks.
+
+Order creation uses a PostgreSQL function to save the order, cash-payment record, and item snapshots in one transaction. The database also enforces permitted order-status transitions. Cash on Delivery is the current enabled payment method.
 
 ## Current Release Mode
 
@@ -124,7 +134,7 @@ Google Play first release:
 
 ## Production V1 Launch Checklist
 
-Run launch checks in OnSpace/EAS before building:
+Run launch checks before building:
 
 ```bash
 pnpm check:launch

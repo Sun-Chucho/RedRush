@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "RedRush Food Delivery",
-    "slug": "onspace-app",
+    "slug": "redrush",
     "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/app-icon-v2.png",

@@ -1,5 +1,4 @@
 -- Migration 009: chat, reviews, rider_earnings
--- (Applied automatically via OnSpace Cloud SQL executor)
 
 -- chat_messages
 create table if not exists public.chat_messages (

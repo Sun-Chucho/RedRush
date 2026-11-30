@@ -2,7 +2,6 @@
  * @Description: 
  */
 
-// Powered by OnSpace.AI
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
